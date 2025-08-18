@@ -1,19 +1,41 @@
-import { Link } from "react-router-dom";
+import React from 'react';
+import { Star, Home, Heart } from 'lucide-react';
 
-export const Navbar = () => {
-
-	return (
-		<nav className="navbar navbar-light bg-light">
-			<div className="container">
-				<Link to="/">
-					<span className="navbar-brand mb-0 h1">React Boilerplate</span>
-				</Link>
-				<div className="ml-auto">
-					<Link to="/demo">
-						<button className="btn btn-primary">Check the Context in action</button>
-					</Link>
-				</div>
-			</div>
-		</nav>
-	);
+const Navbar = ({ currentView, setCurrentView, favoritesCount }) => {
+  return (
+    <nav className="navbar">
+      <div className="container">
+        <div className="navbar-content">
+          <div className="navbar-brand">
+            <Star size={20} />
+            Star Wars Databank
+          </div>
+          
+          <div className="navbar-nav">
+            <button 
+              className={`btn ${currentView === 'home' ? 'btn-warning' : 'btn-outline-warning'}`}
+              onClick={() => setCurrentView('home')}
+            >
+              <Home size={16} />
+              Home
+            </button>
+            <button 
+              className={`btn ${currentView === 'favorites' ? 'btn-danger' : 'btn-outline-danger'} position-relative`}
+              onClick={() => setCurrentView('favorites')}
+            >
+              <Heart size={16} />
+              Favorites
+              {favoritesCount > 0 && (
+                <span className="badge">
+                  {favoritesCount}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
 };
+
+export default Navbar;
